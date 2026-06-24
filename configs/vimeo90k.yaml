@@ -1,0 +1,39 @@
+data:
+  root_dir: /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo90k/vimeo_triplet/subset_10k_strat
+  batch_size: 6
+  num_workers: 8
+  max_samples: null
+
+model:
+  name: flow_matching_unet
+  in_channels: 8
+  out_channels: 2
+  hidden_dims: [64, 128, 256, 512]
+  attention_levels: [2, 3]
+  time_embedding_dim: 128
+
+flow_matching:
+  noise_std: 1.0
+  use_cfm_loss: true
+  use_raft: true
+  photometric_loss_weight: 1.0
+  flow_matching_loss_weight: 1.0
+
+training:
+  epochs: 100
+  lr: 1e-4
+  weight_decay: 5e-5
+  log_freq: 50
+  save_freq: 1
+  gradient_clip: 1.0
+
+compute:
+  mixed_precision: False
+  ddp: True
+  world_size: 2
+
+wandb:
+  use_wandb: False
+  project: otnet
+  run_name: vimeo90k_interp
+

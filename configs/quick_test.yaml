@@ -1,0 +1,44 @@
+project:
+  name: "otcfm_quick_test"
+  seed: 42
+
+# Data configuration
+data:
+  dataset: "flying_chairs"
+  root_dir: "./data/flying_chairs"
+  batch_size: 4
+  num_workers: 2
+  image_size: [256, 256]  # smaller resolution for faster iteration
+
+# Model config
+model:
+  name: "flow_matching_unet"
+  in_channels: 8
+  out_channels: 2
+  hidden_dims: [32, 64, 128, 256]  # smaller channels
+  num_res_blocks: 2
+  attention_levels: [2, 3]
+  time_embedding_dim: 64
+
+# Parameters
+flow_matching:
+  noise_std: 1.0
+  loss_type: "ot_cfm"
+
+# Training config
+training:
+  epochs: 10
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  save_freq: 5
+  log_freq: 50
+  val_freq: 2
+  gradient_clip: 1.0
+
+evaluation:
+  metrics: ["epe", "epe_lt_3"]
+
+compute:
+  device: "cuda"
+  mixed_precision: false
+

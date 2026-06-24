@@ -1,0 +1,47 @@
+project:
+  name: "otcfm_video_interpolation"
+  seed: 42
+
+# Data configuration
+data:
+  dataset: "flying_chairs"
+  root_dir: "./data/flying_chairs"  
+  batch_size: 16  
+  num_workers: 8  
+  image_size: [384, 512]  
+
+# Model configuration
+model:
+  name: "flow_matching_unet"
+  in_channels: 8
+  out_channels: 2
+  hidden_dims: [64, 128, 256, 512]
+  num_res_blocks: 2
+  attention_levels: [2, 3]
+  time_embedding_dim: 128
+
+# OT-CFM (Optimal Transport Conditional Flow Matching) parameters
+flow_matching:
+  noise_std: 1.0
+  loss_type: "ot_cfm"
+
+# Training configuration
+training:
+  epochs: 100
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  save_freq: 10      
+  log_freq: 100      
+  val_freq: 5        
+  gradient_clip: 1.0
+
+# Evaluation metrics
+evaluation:
+  metrics: ["epe", "epe_lt_1", "epe_lt_3", "epe_lt_5"]
+
+# Computational resources
+compute:
+  device: "cuda"
+  mixed_precision: true  
+  ddp: false  
+  world_size: 1  

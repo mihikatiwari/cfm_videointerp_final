@@ -1,0 +1,226 @@
+sbatch scripts/slurm_infer_vimeo.sh \
+  checkpoints/vimeo_interp_best.pth \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00017/0100/im1.png \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00017/0100/im3.png \
+  viz_out/pred_mid.png \
+  configs/vimeo90k.yaml
+
+
+  python scripts/infer_vimeo_interpolation.py \
+  --config configs/vimeo90k.yaml \
+  --checkpoint checkpoints/vimeo_interp_best.pth \
+  --frame0 .../im1.png \
+  --frame2 .../im3.png \
+  --out viz_out/pred_mid.png \
+  --flow_viz viz_out/flow_viz.png \
+  --device cuda
+
+
+sbatch scripts/slurm_infer_vimeo.sh \
+  checkpoints/vimeo_interp_best.pth \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00005/0142/im1.png \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00005/0142/im3.png \
+  "" \
+  configs/vimeo90k.yaml
+
+
+  sbatch scripts/slurm_infer_vimeo.sh \
+  checkpoints/vimeo_interp_best.pth \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00074/0307/im1.png \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00074/0307/im3.png \
+  "" \
+  configs/vimeo90k.yaml
+
+  
+
+
+
+  sbatch slurm_video_interpolate.sh \
+  /scratch/gpfs/as0714/vimeo_final_project/2025-12-07\ 18-53-29.mov \
+  checkpoints/vimeo_interp_best.pth \
+  output_2x.mp4 \
+  configs/vimeo90k.yaml \
+  20 \
+  --resize 256 448 
+
+
+    sbatch slurm_video_interpolate_double_fps.sh \
+      /scratch/gpfs/as0714/vimeo_final_project/2025-12-07\ 19-59-11.mov \
+      checkpoints/vimeo_interp_best.pth \
+      output_40fps.mp4 \
+      configs/vimeo90k.yaml \
+      --fps_out 40 \
+      --resize 256 448  
+
+
+
+sbatch slurm_video_interpolate_double_fps.sh \
+  --video    /scratch/gpfs/as0714/vimeo_final_project/2025-12-08 16-14-02.mov
+  --config configs/vimeo90k.yaml \
+  --checkpoint checkpoints/vimeo_interp_best.pth \
+  --out_video video_48fps.mp4 \
+  --device cuda
+
+  sbatch slurm_video_interpolate_double_fps.sh \
+  "/scratch/gpfs/as0714/vimeo_final_project/2025-12-08 16-14-02.mov" \
+  checkpoints/vimeo_interp_best.pth \
+  video_120fps.mp4 \
+  configs/vimeo90k.yaml \
+  --fps_out 120\
+  --resize 256 448   
+
+
+   sbatch slurm_video_interpolate_double_fps.sh \
+  "/scratch/gpfs/as0714/vimeo_final_project/2025-12-08 16-14-02_12fps.mov" \
+  checkpoints/vimeo_interp_best.pth \
+  video_24fps.mp4 \
+  configs/vimeo90k.yaml \
+  --fps_out 24\
+  --resize 256 448   
+
+  sbatch scripts/slurm_video_interpolate_double_fps.sh \
+  "/scratch/gpfs/as0714/vimeo_final_project/2025-12-08 16-14-02_12.mov" \
+  checkpoints/vimeo_interp_best.pth \
+  video_120fps.mp4 \
+  configs/vimeo90k.yaml \
+  --fps_in 60 \
+  --fps_out 120 \
+  --resize 256 448    
+
+
+
+sbatch scripts/slurm_video_interpolate_double_fps.sh \
+  "<correct_path_to_video>.mov" \
+  checkpoints/vimeo_interp_best.pth \
+  video_120fps.mp4 \
+  configs/vimeo90k.yaml \
+  --fps_in 60 \
+  --fps_out 120 \
+  --resize 256 448
+
+
+  /scratch/gpfs/as0714/vimeo_final_project/2025-12-08 16-14-02.mov
+
+
+
+
+  ACTUAL:   
+
+  sbatch scripts/slurm_video_interpolate_double_fps.sh \
+  "/scratch/gpfs/as0714/vimeo_final_project/2025-12-08 16-14-02.mov" \
+  checkpoints/vimeo_interp_best.pth \
+  video_120fps.mp4 \
+  configs/vimeo90k.yaml \
+  --fps_in 60 \
+  --fps_out 120 \
+  --resize 256 448    
+
+ sbatch scripts/slurm_video_interpolate_double_fps.sh \
+  "/scratch/gpfs/as0714/vimeo_final_project/2025-12-08 16-14-02_30fps.mp4" \
+  checkpoints/vimeo_interp_best.pth \
+  video_60fps.mp4 \
+  configs/vimeo90k.yaml \
+  --fps_in 30 \
+  --fps_out 60 \
+  --resize 256 448    
+
+
+
+sbatch scripts/slurm_video_interpolate_double_fps.sh \
+  "/scratch/gpfs/as0714/vimeo_final_project/2025-12-08 16-14-02_24fps.mp4" \
+  checkpoints/vimeo_interp_best.pth \
+  video_48fps.mp4 \
+  configs/vimeo90k.yaml \
+  --fps_in 24 \
+  --fps_out 48 \
+  --resize 256 448    
+
+
+sbatch scripts/slurm_video_interpolate_double_fps.sh \
+  "/scratch/gpfs/as0714/vimeo_final_project/2025-12-08 16-14-02_12fps.mp4" \
+  checkpoints/vimeo_interp_best.pth \
+  video_24fps.mp4 \
+  configs/vimeo90k.yaml \
+  --fps_in 12 \
+  --fps_out 24 \
+  --resize 256 448    
+
+
+
+RUN TRAINING: 
+sbatch scripts/slurm_pytoflow_train.sh 
+
+
+  sbatch scripts/slurm_infer_vimeo.sh \
+  checkpoints/vimeo_interp_best.pth \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00072/0097/im1.png \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00072/0097/im3.png \
+  "" \
+  configs/vimeo90k.yaml
+
+
+
+  sbatch scripts/slurm_infer_vimeo.sh \
+  checkpoints/vimeo_interp_best.pth \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00031/0576/im1.png \
+  /scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00031/0576/im3.png \
+  "" \
+  configs/vimeo90k.yaml
+
+
+/scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00004/0432
+
+/scratch/gpfs/as0714/vimeo90k/vimeo_triplet/subset_10k_strat/00031/0576
+
+
+  sbatch scripts/slurm_pytoflow_infer.sh \
+  /scratch/gpfs/as0714/pytoflow/checkpoints/checkpoint_5epoch.ckpt \
+  data/vimeo_triplet/testlist.txt \
+  data/vimeo_triplet \
+  0
+
+
+
+
+
+  sbatch scripts/slurm_compare_images.sh \
+  /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo_final_project/results/predictions/00004_0432_mid_frame.png \
+  /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo90k/vimeo_triplet/subset_10k_strat/00004/0432/im2.png \
+  00004_0432_comparison \
+  --save_visualization
+
+
+  sbatch scripts/slurm_compare_images.sh \
+  /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo_final_project/results/predictions/00031_0576_mid_frame.png \
+  /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo90k/vimeo_triplet/subset_10k_strat/00031/0576/im2.png \
+  00031_0576_comparison \
+  --save_visualization
+
+
+
+  sbatch scripts/slurm_compare_images.sh \
+  /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo_final_project/results/predictions/00072_0097_mid_frame.png \
+  /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo90k/vimeo_triplet/subset_10k_strat/00072/0097/im2.png \
+  00072_0097_comparison \
+  --save_visualization
+
+
+
+   sbatch scripts/slurm_compare_images.sh \
+/scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo_final_project/viz_out/00072_0097_mid_20251208_221943.png \
+  /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo90k/vimeo_triplet/subset_10k_strat/00072/0097/im2.png \
+  00072_0097_comparison_unet \
+  --save_visualization
+
+
+ sbatch scripts/slurm_compare_images.sh \
+/scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo_final_project/viz_out/00031_0576_mid_20251208_233821.png \
+  /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo90k/vimeo_triplet/subset_10k_strat/00031/0576/im2.png \
+  00031_0576_comparison_unet \
+  --save_visualization
+
+   sbatch scripts/slurm_compare_images.sh \
+/scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo_final_project/viz_out/00004_0432_mid_20251208_233227.png \
+  /scratch/gpfs/MZHASAN/graph_vector_topological_insulator/vimeo90k/vimeo_triplet/subset_10k_strat/00004/0432/im2.png \
+  00004_0432_comparison_unet \
+  --save_visualization
